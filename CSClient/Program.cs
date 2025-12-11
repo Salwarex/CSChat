@@ -66,6 +66,7 @@ namespace CSChat
                         }
                         username = args[0];
                         Console.WriteLine($"[{DateTime.Now}] Name successfully changed to \"{username}\"");
+                        Console.WriteLine($"Username: @{username}");
                     }; break;
                     default: Console.WriteLine($"[{DateTime.Now}] Can't find command \"{command}\". Please try again!"); break;
                 }
@@ -88,6 +89,8 @@ namespace CSChat
             Console.WriteLine("    username <name> - Change username");
 
             username = Guid.NewGuid().ToString();
+            
+            Console.WriteLine($"Username: @{username}");
             
             while (true)
             {

@@ -107,9 +107,10 @@ namespace CSChat
                 
                 foreach (var ep in _endPoints.Keys)
                 {
-                    if (_endPoints[ep] - time <= 30000)
+                    long diff = time - _endPoints[ep];
+                    if (diff <= 30000)
                     {
-                        stillAlive.Add(ep, time);
+                        stillAlive.Add(ep, _endPoints[ep]);
                     }
                     else
                     {

@@ -110,7 +110,6 @@ namespace CSChat
         {
             while (_client != null && _room != null)
             {
-                Console.WriteLine("SLP");
                 var shaRequest = Encoding.UTF8.GetBytes($"{_username}:ping");
 
                 using(var token = new CancellationTokenSource(TimeSpan.FromSeconds(10))){
