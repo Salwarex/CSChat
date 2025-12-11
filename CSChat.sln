@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSServer", "CSServer\CSServer.csproj", "{309816C0-C282-4A6C-A3D4-8E37532A75B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSChatShared", "CSChatShared\CSChatShared.csproj", "{8D305C24-E575-4004-92AE-A96F79817E21}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSClient", "CSClient\CSClient.csproj", "{FC701EB8-AC11-498B-9519-DD455D3885F6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{309816C0-C282-4A6C-A3D4-8E37532A75B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{309816C0-C282-4A6C-A3D4-8E37532A75B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{309816C0-C282-4A6C-A3D4-8E37532A75B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{309816C0-C282-4A6C-A3D4-8E37532A75B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D305C24-E575-4004-92AE-A96F79817E21}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D305C24-E575-4004-92AE-A96F79817E21}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D305C24-E575-4004-92AE-A96F79817E21}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D305C24-E575-4004-92AE-A96F79817E21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC701EB8-AC11-498B-9519-DD455D3885F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC701EB8-AC11-498B-9519-DD455D3885F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC701EB8-AC11-498B-9519-DD455D3885F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC701EB8-AC11-498B-9519-DD455D3885F6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
