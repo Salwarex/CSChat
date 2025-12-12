@@ -1,0 +1,3 @@
+[LOG 12.12.2025 12:44:21]: Name successfully changed to "@max"
+[WARN 12.12.2025 12:44:32]: Successfully connected to 127.0.0.1:5001 (main:pong)
+[ERROR-1 12.12.2025 12:44:55]: Can't find command "hi". Please try again!

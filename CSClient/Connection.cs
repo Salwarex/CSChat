@@ -24,7 +24,7 @@ namespace CSChat
 
                     switch (command)
                     {
-                        default: Console.WriteLine($"[{DateTime.Now}] Can't find command \"{command}\". Please try again!"); break;
+                        default: Logger.Error(1, $"Can't find command \"{command}\". Please try again!"); break;
                     }
                     
                     return 0;
@@ -48,35 +48,36 @@ namespace CSChat
             {
                 _client = new UdpClient();
                 _client.Connect(_room.GetIpAddress, _room.GetPort);
-
-                //var shaRequest = _sha.ComputeHash(Encoding.UTF8.GetBytes($"{_username}")); Encoding.UTF8.GetString(sendBytes(shaRequest)).Split(':')[0]
-                var roomName =  SendMessage("ping");
+                
+                var roomName =  SendMessage("ping", true);
                 
                 _room.SetName(roomName);
-                Console.WriteLine($"[{DateTime.Now}] Successfully connected to {_room.GetIpAddress}:{_room.GetPort} ({roomName})");
+                
+                Logger.Warning($"Successfully connected to " +
+                               $"{_room.GetIpAddress}:{_room.GetPort} ({roomName})");
 
-                var checkingThread = new Thread(() => stillAlivePing());
+                var checkingThread = new Thread(() => StillAlivePing());
                 checkingThread.Start();
             }
             catch (SocketException e)
             {
-                Console.WriteLine(e.Message);
+                Logger.Error(0, "Can't connect to the server!");
             }
         }
-        private string SendMessage(string text)
+        private string SendMessage(string text, bool needResponse = false)
         {
             try
             {
                 var bytes = Encoding.UTF8.GetBytes($"{_username}:{text}");
-                return Encoding.UTF8.GetString(sendBytes(bytes, false));
+                return Encoding.UTF8.GetString(SendBytes(bytes, needResponse));
             }catch (SocketException e)
             {
-                Console.WriteLine(e.Message);
+                Logger.Error(2, $"Message delivery error: {e.Message}");
             }
             return "";
         }
 
-        private byte[] sendBytes(byte[] bytes, bool waitResponse = true)
+        private byte[] SendBytes(byte[] bytes, bool waitResponse = true)
         {
             try
             {
@@ -86,7 +87,7 @@ namespace CSChat
                 return new byte[1];
             }catch (SocketException e)
             {
-                Console.WriteLine(e.Message);
+                Logger.Error(2, $"Bytes delivery error: {e.Message}");
             }
             return new byte[1];
         }
@@ -101,12 +102,12 @@ namespace CSChat
             }
             catch (SocketException e)
             {
-                Console.WriteLine(e.Message);
+                Logger.Error(2, $"Async bytes delivery error: {e.Message}");
             }
             return new byte[1];
         }
 
-        public async void stillAlivePing()
+        public async void StillAlivePing()
         {
             while (_client != null && _room != null)
             {
@@ -124,7 +125,7 @@ namespace CSChat
                     }
                     catch (OperationCanceledException)
                     {
-                        Console.WriteLine("Timeout: no response from server. Disconnecting...");
+                        Logger.Error(0, "Timeout: no response from server. Disconnecting...");
                         CsClient.Disconnect();
                         break;
                     }
@@ -138,10 +139,11 @@ namespace CSChat
             {
                 _client.Close();
                 _client = null;
+                Logger.Warning($"Connection to {_room.GetIpAddress}:{_room.GetPort} is closed!");
             }
             catch (SocketException e)
             {
-                Console.WriteLine(e);
+                Logger.Error(3, "Close connection error.");
                 throw;
             }
         }

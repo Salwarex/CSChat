@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using System.Net;
-using System.Xml;
 
 namespace CSChat
 {
@@ -23,6 +22,7 @@ namespace CSChat
                         }
                     }
                     _connection?.CommandHandle(command, args);
+                    return 1;
                 }
 
                 switch (command)
@@ -31,7 +31,7 @@ namespace CSChat
                     {
                         if(args.Length < 2)
                         {
-                            Console.WriteLine("Usage: connect <ip> <port>"); return 0;
+                            Logger.LocalMessage("Usage: connect <ip> <port>"); return 0;
                         }
 
                         IPAddress ip;
@@ -41,19 +41,19 @@ namespace CSChat
                         }
                         catch
                         {
-                            Console.WriteLine("Argument Exception (IpAddress): {0}", args[0]);
+                            Logger.Error(1, $"Argument Exception (IpAddress): {args[0]}");
                             return -1;
                         }
 
                         var success = Int32.TryParse(args[1], out var port);
                         if (success)
                         {
-                            Console.WriteLine($"[{DateTime.Now}] Trying connect to {ip}:{port}");
+                            Logger.LocalMessage($"Trying connect to {ip}:{port}..."); 
                             _connection = new Connection(username, new Room(ip, port));
                         }
                         else
                         {
-                            Console.WriteLine("Argument Exception (Port): {0}", args[1]);
+                            Logger.Error(1, $"Argument Exception (Port): {args[1]}");
                         }
                         
                     }; break;
@@ -62,13 +62,13 @@ namespace CSChat
                     {
                         if(args.Length < 1)
                         {
-                            Console.WriteLine($"Usage: username <string>"); return 0;
+                            Logger.LocalMessage("Usage: username <string>"); return 0;
                         }
                         username = args[0];
-                        Console.WriteLine($"[{DateTime.Now}] Name successfully changed to \"{username}\"");
-                        Console.WriteLine($"Username: @{username}");
+                        Logger.Message($"Name successfully changed to \"{username}\"");
+                        Logger.LocalMessage($"Username: @{username}");
                     }; break;
-                    default: Console.WriteLine($"[{DateTime.Now}] Can't find command \"{command}\". Please try again!"); break;
+                    default: Logger.Error(1, $"Can't find command \"{command}\". Please try again!"); break;
                 }
                 
                 return 0;
@@ -83,14 +83,15 @@ namespace CSChat
         
         public static void Main()
         {
-            Console.WriteLine("Menu:");
-            Console.WriteLine("    connect <ip> <port> - Connect to server");
-            Console.WriteLine("    disconnect - Disconnect from server");
-            Console.WriteLine("    username <name> - Change username");
+            Logger.SetFrom("client");
+            Logger.LocalMessage("Menu:");
+            Logger.LocalMessage("    connect <ip> <port> - Connect to server");
+            Logger.LocalMessage("    disconnect - Disconnect from server");
+            Logger.LocalMessage("    username <name> - Change username");
 
             username = Guid.NewGuid().ToString();
             
-            Console.WriteLine($"Username: @{username}");
+            Logger.LocalMessage($"Username: @{username}");
             
             while (true)
             {

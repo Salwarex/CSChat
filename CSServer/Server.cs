@@ -25,7 +25,7 @@ namespace CSChat
 
         public void Stop()
         {
-            Console.WriteLine($"[{DateTime.Now}] Stopping server...");
+            Logger.Message($"Stopping server...");
             isRunning = false;
             _client?.Close();
         }
@@ -49,7 +49,7 @@ namespace CSChat
                         var receivedArgs =  receivedString.Split(':');
 
                         if(receivedArgs.Length < 2) {
-                            Console.WriteLine($"[{DateTime.Now}] Received wrong format string: {receivedString}");
+                            Logger.Error(101, $"Received wrong format string: {receivedString}");
                             continue; 
                         }
                         var username = receivedArgs[0];
@@ -68,19 +68,19 @@ namespace CSChat
                             else
                             {
                                 _endPoints.Add(endPoint, time);
-                                Console.WriteLine($"[{DateTime.Now}] {username} ({endPoint.Address}:{endPoint.Port}) connected!");
+                                Logger.Message($"{username} ({endPoint.Address}:{endPoint.Port}) connected!");
                                 var response = Encoding.UTF8.GetBytes($"{_room.GetName}:pong");
                                 _client.Send(response, response.Length, endPoint);  
                             }
                         }
                         else
                         {
-                            Console.WriteLine($"[{DateTime.Now}] {username} : {content}");
+                            Logger.Message($"{username} : {content}");
                         }
 
                         foreach (var ep in _endPoints.Keys)
                         {
-                            if (ep.Address.Equals(endPoint.Address)) continue;
+                            //if (ep.Address.Equals(endPoint.Address)) continue;
                             
                             var response = Encoding.UTF8.GetBytes($"{username}:{content}");
                             _client.Send(response, response.Length, endPoint);  
@@ -92,7 +92,7 @@ namespace CSChat
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine($"Error: {ex}");
+                        Logger.Error(100, $"Error: {ex}");
                     }
                 }
             }
@@ -114,7 +114,7 @@ namespace CSChat
                     }
                     else
                     {
-                        Console.WriteLine($"[{DateTime.Now}] {ep.Address} disconnected!");
+                        Logger.Message($"{ep.Address} disconnected!");
                     }
                 }
                 
